@@ -8,7 +8,9 @@
         <parameter name="browser" value="chrome"/>
         <groups>
             <run>
-                <!-- Switch between Smoke, Regression, or Master -->
+                <!-- Comment/uncomment any group below (or use <exclude>) to filter execution -->
+                <include name="Smoke"/>
+                <include name="Regression"/>
                 <include name="Master"/>
             </run>
         </groups>

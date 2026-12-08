@@ -7,7 +7,9 @@
     <test name="REST API Tests">
         <groups>
             <run>
-                <!-- Switch between Smoke, Regression, or Master -->
+                <!-- Comment/uncomment any group below to filter execution -->
+                <include name="Smoke"/>
+                <include name="Regression"/>
                 <include name="Master"/>
             </run>
         </groups>
