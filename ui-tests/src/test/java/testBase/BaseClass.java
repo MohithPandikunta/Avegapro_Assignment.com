@@ -1,7 +1,6 @@
 package testBase;
 
 import java.time.Duration;
-import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -53,7 +52,6 @@ public abstract class BaseClass {
                     firefoxOptions.addArguments("-headless");
                 }
                 driver = new FirefoxDriver(firefoxOptions);
-                driver.manage().window().setSize(new Dimension(1440, 900));
                 break;
 
             case "edge":
@@ -76,6 +74,7 @@ public abstract class BaseClass {
                 throw new IllegalArgumentException("Unsupported browser: " + browser);
         }
 
+        driver.manage().window().maximize();
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
     }
 
