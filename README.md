@@ -68,10 +68,11 @@
 cd ui-tests
 mvn test
 ```
-* Runs with a visible Chrome window by default (`headless=false` in `ui-tests/src/test/resources/config.properties`).
-* To run headlessly in the background:
+* Cross-browser execution via `ui-tests/testng.xml` runs the suite on both **Chrome** and **Microsoft Edge** (`BaseClass` also supports `firefox` and `safari` via `<parameter name="browser">` or `-Dbrowser=firefox`).
+* Runs with a visible browser window by default (`headless=false` in `ui-tests/src/test/resources/config.properties`).
+* To run headlessly or override browser from CLI:
   ```bash
-  mvn test -Dheadless=true
+  mvn test -Dheadless=true -Dbrowser=chrome
   ```
 * Grouping in `ui-tests/testng.xml` supports `Smoke`, `Regression`, and `Master` (default: `Master`).
 

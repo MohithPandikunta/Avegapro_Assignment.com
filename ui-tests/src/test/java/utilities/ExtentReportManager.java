@@ -43,8 +43,13 @@ public class ExtentReportManager implements ITestListener {
 
     @Override
     public void onTestStart(ITestResult result) {
-        String testName = result.getTestClass().getName() + "." + result.getMethod().getMethodName();
+        String browser = result.getTestContext().getCurrentXmlTest().getParameter("browser");
+        String prefix = (browser != null && !browser.isBlank()) ? "[" + browser + "] " : "";
+        String testName = prefix + result.getTestClass().getName() + "." + result.getMethod().getMethodName();
         ExtentTest test = extent.createTest(testName, result.getMethod().getDescription());
+        if (browser != null && !browser.isBlank()) {
+            test.assignCategory(browser);
+        }
         String[] groups = result.getMethod().getGroups();
         if (groups != null && groups.length > 0) {
             test.assignCategory(groups);
