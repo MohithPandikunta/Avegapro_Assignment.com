@@ -2,10 +2,10 @@
 
 ## Application Under Test
 * **UI Application:** [OrangeHRM Open Source Demo](https://opensource-demo.orangehrmlive.com) (`https://opensource-demo.orangehrmlive.com`)
-  * **Module Tested:** **Claim (Expense Claim Submission)**
-  * **Why chosen:** Publicly hosted (zero local Docker setup for reviewers) and includes a realistic finance/expense workflow (`Submit Claim` + `Add Expense` with Event, Currency, Date, and Amount validation).
+  * **Module Tested:** **Login & Authentication** (plus protected-route redirect verification)
+  * **Why chosen:** Publicly hosted (zero local Docker setup for reviewers) and allows clean, deterministic UI tests without flakiness from shared demo data resets.
 * **API Application:** [JSONPlaceholder](https://jsonplaceholder.typicode.com) (`https://jsonplaceholder.typicode.com`)
-  * **Why chosen:** OrangeHRM's REST API requires session authentication via UI login, so JSONPlaceholder provides a clean, keyless public REST API for reliable `GET`, `POST`, `404`, and JSON Schema validation tests.
+  * **Why chosen:** OrangeHRM's REST API requires browser session authentication, so JSONPlaceholder provides a clean, keyless public REST API for reliable `GET`, `POST`, `404`, and JSON Schema validation tests.
 
 ---
 
@@ -29,15 +29,14 @@
 │       ├── java/
 │       │   ├── pageObject/
 │       │   │   ├── BasePage.java
-│       │   │   ├── ClaimConfigPage.java
-│       │   │   ├── ClaimPage.java
+│       │   │   ├── DashboardPage.java
 │       │   │   └── LoginPage.java
 │       │   ├── testBase/
 │       │   │   └── BaseClass.java
 │       │   ├── testCases/
-│       │   │   ├── TC001_SubmitExpenseClaimTest.java
-│       │   │   ├── TC002_ClaimValidationTest.java
-│       │   │   └── TC003_UnauthorizedClaimAccessTest.java
+│       │   │   ├── TC001_ValidLoginTest.java
+│       │   │   ├── TC002_InvalidLoginTest.java
+│       │   │   └── TC003_UnauthorizedAccessTest.java
 │       │   └── utilities/
 │       │       ├── ConfigReader.java
 │       │       └── ExtentReportManager.java
@@ -70,10 +69,11 @@ cd ui-tests
 mvn test
 ```
 * Runs headless by default (`headless=true` in `ui-tests/src/test/resources/config.properties`).
-* To watch the browser interactively:
+* To watch Chrome run interactively:
   ```bash
   mvn test -Dheadless=false
   ```
+* Grouping in `ui-tests/testng.xml` supports `Smoke`, `Regression`, and `Master` (default: `Master`).
 
 ### 2. Run API Automation (`api-tests/`)
 ```bash
@@ -83,13 +83,12 @@ mvn test
 * Base URL is read from `api-tests/src/test/resources/config.properties` (overridable via `-DbaseUrl=...`).
 
 ### 3. View Test Reports
-Both modules generate dark-theme ExtentReports Spark HTML reports after execution:
-* UI report: `ui-tests/target/extent-reports/ExtentReport.html`
-* API report: `api-tests/target/extent-reports/ExtentReport.html`
+* **TestNG Emailable Report:** `ui-tests/target/surefire-reports/emailable-report.html` and `api-tests/target/surefire-reports/emailable-report.html`
+* **ExtentReports Spark Report:** `ui-tests/target/extent-reports/ExtentReport.html` and `api-tests/target/extent-reports/ExtentReport.html`
 
 ---
 
 ## Assumptions & Limitations
-* **Shared Public Demo Environment:** The OrangeHRM demo (`opensource-demo.orangehrmlive.com`) resets periodically and is shared by public testers. If active Claim Events or Expense Types are cleared after a reset, `ClaimConfigPage` automatically creates an active Event/Expense Type before submitting the claim in `TC-01`.
+* **Shared Public Demo Environment:** `opensource-demo.orangehrmlive.com` is a shared public sandbox; UI automation targets the Login & Authentication module (plus protected URL redirect) so tests remain fast and independent of mutable demo records.
 * **Mock API Persistence:** JSONPlaceholder simulates `POST /posts` (`201 Created`) without persisting new records on the server, so assertions validate the returned payload, generated `id`, and JSON schema rather than subsequent `GET` persistence.
-* **Manual vs. Automated Scope:** All 7 scenarios are documented in [`test-cases/manual-test-cases.md`](test-cases/manual-test-cases.md). In line with the assignment scope (2–3 automated UI tests), `TC-01` (positive claim + expense submission), `TC-03` (missing mandatory fields validation), and `TC-05` (unauthorized direct URL redirect) are automated, while `TC-02`, `TC-04`, `TC-06`, and `TC-07` remain manual test cases.
+* **Manual vs. Automated Scope:** All 7 scenarios are documented in [`test-cases/manual-test-cases.md`](test-cases/manual-test-cases.md). In line with the assignment scope (2–3 automated UI tests), `TC-01` (positive valid login), `TC-03` (negative invalid credentials), and `TC-05` (negative unauthorized URL redirect) are automated, while `TC-02`, `TC-04`, `TC-06`, and `TC-07` remain manual test cases.

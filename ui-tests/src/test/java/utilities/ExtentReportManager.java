@@ -29,13 +29,13 @@ public class ExtentReportManager implements ITestListener {
         Path reportPath = Paths.get("target", "extent-reports", "ExtentReport.html");
         ExtentSparkReporter spark = new ExtentSparkReporter(reportPath.toFile());
         spark.config().setTheme(Theme.DARK);
-        spark.config().setDocumentTitle("OrangeHRM Claim UI Automation Report");
-        spark.config().setReportName("OrangeHRM Claim Functional Testing");
+        spark.config().setDocumentTitle("OrangeHRM UI Automation Report");
+        spark.config().setReportName("OrangeHRM Login Functional Testing");
 
         extent = new ExtentReports();
         extent.attachReporter(spark);
         extent.setSystemInfo("Application", "OrangeHRM Demo");
-        extent.setSystemInfo("Module", "Claim");
+        extent.setSystemInfo("Module", "Login & Authentication");
         extent.setSystemInfo("Framework", "Selenium + TestNG");
         extent.setSystemInfo("OS", System.getProperty("os.name"));
         extent.setSystemInfo("Java Version", System.getProperty("java.version"));
