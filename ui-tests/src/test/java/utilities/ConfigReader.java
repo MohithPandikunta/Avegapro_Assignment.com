@@ -27,7 +27,7 @@ public final class ConfigReader {
 
     public static String get(String key) {
         String systemOverride = System.getProperty(key);
-        if (systemOverride != null && !systemOverride.isBlank()) {
+        if (systemOverride != null && !systemOverride.isBlank() && !systemOverride.startsWith("${")) {
             return systemOverride.trim();
         }
         String value = PROPERTIES.getProperty(key);

@@ -12,7 +12,7 @@
 ## Frameworks & Languages
 * **Language:** Java (compiled with target release 17; verified on JDK 25)
 * **Build Tool:** Apache Maven
-* **UI Automation (`ui-tests/`):** Selenium WebDriver (`4.27.0`) + TestNG (`7.10.2`) using the **Page Object Model (POM)** and explicit `WebDriverWait` conditions (no `Thread.sleep()`).
+* **UI Automation (`ui-tests/`):** Selenium WebDriver (`4.54.0`) + TestNG (`7.10.2`) using the **Page Object Model (POM)** and explicit `WebDriverWait` conditions (no `Thread.sleep()`).
 * **API Automation (`api-tests/`):** RestAssured (`5.5.0`) + `json-schema-validator` + TestNG (`7.10.2`), with base URLs externalized in `config.properties`.
 
 ---

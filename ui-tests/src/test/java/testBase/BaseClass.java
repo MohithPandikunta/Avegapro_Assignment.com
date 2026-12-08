@@ -1,6 +1,7 @@
 package testBase;
 
 import java.time.Duration;
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -34,7 +35,7 @@ public abstract class BaseClass {
         String cliBrowser = System.getProperty("cliBrowser");
         String browser = (cliBrowser != null && !cliBrowser.isBlank() && !cliBrowser.startsWith("${"))
                 ? cliBrowser.trim()
-                : (!browserParam.isBlank() ? browserParam.trim() : ConfigReader.get("browser"));
+                : (browserParam != null && !browserParam.isBlank() ? browserParam.trim() : ConfigReader.get("browser"));
 
         switch (browser.toLowerCase()) {
             case "chrome":
@@ -52,7 +53,7 @@ public abstract class BaseClass {
                     firefoxOptions.addArguments("-headless");
                 }
                 driver = new FirefoxDriver(firefoxOptions);
-                driver.manage().window().setSize(new org.openqa.selenium.Dimension(1440, 900));
+                driver.manage().window().setSize(new Dimension(1440, 900));
                 break;
 
             case "edge":
