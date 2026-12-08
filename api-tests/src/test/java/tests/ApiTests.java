@@ -21,12 +21,12 @@ import org.testng.annotations.Test;
  */
 public class ApiTests {
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void configureBaseUri() {
         RestAssured.baseURI = ApiConfig.getBaseUrl();
     }
 
-    @Test(groups = {"Positive", "Schema"}, description = "GET /posts/1 returns 200 OK with valid fields and JSON schema")
+    @Test(groups = {"Smoke", "Regression", "Master"}, description = "GET /posts/1 returns 200 OK with valid fields and JSON schema")
     public void testGetPostByIdSuccessAndSchema() {
         given()
                 .accept(ContentType.JSON)
@@ -42,7 +42,7 @@ public class ApiTests {
                 .body(matchesJsonSchemaInClasspath("schemas/post-schema.json"));
     }
 
-    @Test(groups = {"Positive", "CRUD"}, description = "POST /posts creates a new record and returns 201 with echoed payload")
+    @Test(groups = {"Regression", "Master"}, description = "POST /posts creates a new record and returns 201 with echoed payload")
     public void testCreatePostReturns201WithExpectedFields() {
         Map<String, Object> payload = Map.of(
                 "title", "Q4 Travel Expense Claim",
@@ -65,7 +65,7 @@ public class ApiTests {
                 .body("body", equalTo("Flight and hotel reimbursement request for client audit"));
     }
 
-    @Test(groups = {"Negative"}, description = "GET /posts/99999 returns 404 Not Found for non-existent resource")
+    @Test(groups = {"Smoke", "Regression", "Master"}, description = "GET /posts/99999 returns 404 Not Found for non-existent resource")
     public void testGetNonExistentPostReturns404() {
         given()
                 .accept(ContentType.JSON)

@@ -13,7 +13,7 @@ import utilities.ConfigReader;
  */
 public class TC002_ClaimValidationTest extends BaseClass {
 
-    @Test(groups = {"Negative", "Claim"}, description = "TC-03: Verify Required validation errors when creating a claim with missing mandatory fields")
+    @Test(groups = {"Regression", "Master"}, description = "TC-03: Verify Required validation errors when creating a claim with missing mandatory fields")
     public void verifyMissingMandatoryFieldsValidation() {
         LoginPage loginPage = new LoginPage(driver, waitSeconds).open(baseUrl);
         loginPage.login(ConfigReader.get("username"), ConfigReader.get("password"));

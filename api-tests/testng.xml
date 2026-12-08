@@ -5,6 +5,12 @@
         <listener class-name="listeners.ExtentReportListener"/>
     </listeners>
     <test name="REST API Tests">
+        <groups>
+            <run>
+                <!-- Switch between Smoke, Regression, or Master -->
+                <include name="Master"/>
+            </run>
+        </groups>
         <classes>
             <class name="tests.ApiTests"/>
         </classes>

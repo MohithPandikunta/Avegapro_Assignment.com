@@ -5,6 +5,12 @@
         <listener class-name="utilities.ExtentReportManager"/>
     </listeners>
     <test name="Claim Module Tests">
+        <groups>
+            <run>
+                <!-- Switch between Smoke, Regression, or Master -->
+                <include name="Master"/>
+            </run>
+        </groups>
         <classes>
             <class name="testCases.TC001_SubmitExpenseClaimTest"/>
             <class name="testCases.TC002_ClaimValidationTest"/>

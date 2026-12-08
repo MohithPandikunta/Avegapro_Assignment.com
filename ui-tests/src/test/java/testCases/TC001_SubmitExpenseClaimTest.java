@@ -14,7 +14,7 @@ import utilities.ConfigReader;
  */
 public class TC001_SubmitExpenseClaimTest extends BaseClass {
 
-    @Test(groups = {"Positive", "Claim"}, description = "TC-01: Create and submit an expense claim with valid event, currency, and positive amount")
+    @Test(groups = {"Smoke", "Regression", "Master"}, description = "TC-01: Create and submit an expense claim with valid event, currency, and positive amount")
     public void verifySubmitValidExpenseClaim() {
         LoginPage loginPage = new LoginPage(driver, waitSeconds).open(baseUrl);
         loginPage.login(ConfigReader.get("username"), ConfigReader.get("password"));

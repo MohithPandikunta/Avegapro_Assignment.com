@@ -1,5 +1,6 @@
 package testBase;
 
+import java.time.Duration;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -30,6 +31,7 @@ public abstract class BaseClass {
         options.addArguments("--disable-dev-shm-usage");
 
         driver = new ChromeDriver(options);
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
     }
 
     public WebDriver getDriver() {
