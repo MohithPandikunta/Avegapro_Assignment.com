@@ -68,10 +68,10 @@
 cd ui-tests
 mvn test
 ```
-* Runs headless by default (`headless=true` in `ui-tests/src/test/resources/config.properties`).
-* To watch Chrome run interactively:
+* Runs with a visible Chrome window by default (`headless=false` in `ui-tests/src/test/resources/config.properties`).
+* To run headlessly in the background:
   ```bash
-  mvn test -Dheadless=false
+  mvn test -Dheadless=true
   ```
 * Grouping in `ui-tests/testng.xml` supports `Smoke`, `Regression`, and `Master` (default: `Master`).
 
