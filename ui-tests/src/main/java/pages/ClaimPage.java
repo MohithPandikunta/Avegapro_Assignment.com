@@ -51,11 +51,11 @@ public class ClaimPage extends BasePage {
     }
 
     public String selectFirstAvailableEvent() {
-        return selectFirstNonPlaceholderOption(0);
+        return selectFirstNonPlaceholderOption(selectDropdowns, 0);
     }
 
     public String selectFirstAvailableCurrency() {
-        return selectFirstNonPlaceholderOption(1);
+        return selectFirstNonPlaceholderOption(selectDropdowns, 1);
     }
 
     public ClaimPage enterRemarks(String remarks) {
@@ -86,13 +86,7 @@ public class ClaimPage extends BasePage {
         waitForVisible(expenseModalHeader);
 
         // Select the first available Expense Type inside the modal
-        waitForClickable(expenseModalDropdown).click();
-        List<WebElement> options = waitForAllVisible(dropdownOptions);
-        if (options.size() < 2) {
-            List<String> optionTexts = options.stream().map(el -> el.getText().trim()).toList();
-            throw new IllegalStateException("No expense types available in OrangeHRM demo environment: " + optionTexts);
-        }
-        options.get(1).click();
+        selectFirstNonPlaceholderOption(expenseModalDropdown, 0);
 
         WebElement dateField = waitForVisible(expenseDateInput);
         String placeholder = dateField.getDomAttribute("placeholder");
@@ -125,10 +119,14 @@ public class ClaimPage extends BasePage {
         return getText(pageHeading);
     }
 
-    private String selectFirstNonPlaceholderOption(int dropdownIndex) {
-        List<WebElement> dropdowns = waitForAllVisible(selectDropdowns);
+    private String selectFirstNonPlaceholderOption(By dropdownLocator, int dropdownIndex) {
+        waitForAllVisible(dropdownLocator);
         // Retry opening if async API options are still loading
         wait.until(d -> {
+            List<WebElement> dropdowns = d.findElements(dropdownLocator);
+            if (dropdowns.size() <= dropdownIndex) {
+                return false;
+            }
             dropdowns.get(dropdownIndex).click();
             List<WebElement> opts = d.findElements(dropdownOptions);
             if (opts.size() >= 2) {
