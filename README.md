@@ -77,6 +77,11 @@ mvn test
 ```
 * Base URL is read from `api-tests/src/test/resources/config.properties` (overridable via `-DbaseUrl=...`).
 
+### 3. View Test Reports
+Both modules generate dark-theme ExtentReports Spark HTML reports after execution:
+* UI report: `ui-tests/target/extent-reports/ExtentReport.html`
+* API report: `api-tests/target/extent-reports/ExtentReport.html`
+
 ---
 
 ## Assumptions & Limitations

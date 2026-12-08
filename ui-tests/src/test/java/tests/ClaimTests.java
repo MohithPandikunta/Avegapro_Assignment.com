@@ -14,7 +14,7 @@ import pages.LoginPage;
  */
 public class ClaimTests extends BaseTest {
 
-    @Test(description = "TC-01: Create and submit an expense claim with valid event, currency, and positive amount")
+    @Test(groups = {"Positive", "Claim"}, description = "TC-01: Create and submit an expense claim with valid event, currency, and positive amount")
     public void testSubmitValidExpenseClaim() {
         LoginPage loginPage = new LoginPage(driver, waitSeconds).open(baseUrl);
         loginPage.login(ConfigReader.get("username"), ConfigReader.get("password"));
@@ -49,7 +49,7 @@ public class ClaimTests extends BaseTest {
         Assert.assertFalse(toast.isBlank(), "Confirmation toast should be displayed after submitting claim");
     }
 
-    @Test(description = "TC-03: Verify Required validation errors when creating a claim with missing mandatory fields")
+    @Test(groups = {"Negative", "Claim"}, description = "TC-03: Verify Required validation errors when creating a claim with missing mandatory fields")
     public void testCreateClaimWithMissingMandatoryFieldsShowsErrors() {
         LoginPage loginPage = new LoginPage(driver, waitSeconds).open(baseUrl);
         loginPage.login(ConfigReader.get("username"), ConfigReader.get("password"));
@@ -67,7 +67,7 @@ public class ClaimTests extends BaseTest {
         );
     }
 
-    @Test(description = "TC-05: Verify unauthenticated user accessing Submit Claim URL is redirected to Login")
+    @Test(groups = {"Negative", "Security"}, description = "TC-05: Verify unauthenticated user accessing Submit Claim URL is redirected to Login")
     public void testUnauthorizedAccessRedirectsToLogin() {
         ClaimPage claimPage = new ClaimPage(driver, waitSeconds).openSubmitClaimDirectly(baseUrl);
         claimPage.waitForUrlContains("/auth/login");

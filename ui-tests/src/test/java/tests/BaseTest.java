@@ -32,6 +32,10 @@ public abstract class BaseTest {
         driver = new ChromeDriver(options);
     }
 
+    public WebDriver getDriver() {
+        return driver;
+    }
+
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         if (driver != null) {
