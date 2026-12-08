@@ -1,24 +1,27 @@
 package pageObject;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
  * Page Object for OrangeHRM Dashboard page after login.
  */
 public class DashboardPage extends BasePage {
 
-    private final By dashboardHeading = By.cssSelector("h6.oxd-topbar-header-breadcrumb-module");
+    @FindBy(css = "h6.oxd-topbar-header-breadcrumb-module")
+    private WebElement dashboardHeading;
 
     public DashboardPage(WebDriver driver, int waitSeconds) {
         super(driver, waitSeconds);
     }
 
     public boolean isDashboardDisplayed() {
-        return isDisplayed(dashboardHeading);
+        return wait.until(ExpectedConditions.visibilityOf(dashboardHeading)).isDisplayed();
     }
 
     public String getHeadingText() {
-        return getText(dashboardHeading);
+        return wait.until(ExpectedConditions.visibilityOf(dashboardHeading)).getText().trim();
     }
 }

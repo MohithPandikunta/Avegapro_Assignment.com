@@ -21,6 +21,6 @@ public class TC001_ValidLoginTest extends BaseClass {
         DashboardPage dashboardPage = new DashboardPage(driver, waitSeconds);
         Assert.assertTrue(dashboardPage.isDashboardDisplayed(), "Dashboard should be visible after login");
         Assert.assertEquals(dashboardPage.getHeadingText(), "Dashboard", "Page heading should be Dashboard");
-        Assert.assertTrue(dashboardPage.getCurrentUrl().contains("/dashboard/index"), "URL should contain /dashboard/index");
+        Assert.assertTrue(driver.getCurrentUrl().contains("/dashboard/index"), "URL should contain /dashboard/index");
     }
 }

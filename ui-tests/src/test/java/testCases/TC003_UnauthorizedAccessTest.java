@@ -15,9 +15,9 @@ public class TC003_UnauthorizedAccessTest extends BaseClass {
         driver.get(baseUrl + "/web/index.php/claim/submitClaim");
 
         LoginPage loginPage = new LoginPage(driver, waitSeconds);
-        loginPage.waitForUrlContains("/auth/login");
+        loginPage.waitForLoginPage();
 
-        Assert.assertTrue(loginPage.getCurrentUrl().contains("/auth/login"), "Must redirect to login page");
+        Assert.assertTrue(driver.getCurrentUrl().contains("/auth/login"), "Must redirect to login page");
         Assert.assertTrue(loginPage.isLoginFormDisplayed(), "Login form should be displayed after redirect");
     }
 }

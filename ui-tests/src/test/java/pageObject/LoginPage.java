@@ -1,17 +1,26 @@
 package pageObject;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
  * Page Object for OrangeHRM Login page.
  */
 public class LoginPage extends BasePage {
 
-    private final By usernameInput = By.name("username");
-    private final By passwordInput = By.name("password");
-    private final By loginButton = By.cssSelector("button[type='submit']");
-    private final By errorAlert = By.cssSelector("div.oxd-alert-content--error p");
+    @FindBy(name = "username")
+    private WebElement usernameInput;
+
+    @FindBy(name = "password")
+    private WebElement passwordInput;
+
+    @FindBy(css = "button[type='submit']")
+    private WebElement loginButton;
+
+    @FindBy(css = "div.oxd-alert-content--error p")
+    private WebElement errorAlert;
 
     public LoginPage(WebDriver driver, int waitSeconds) {
         super(driver, waitSeconds);
@@ -19,20 +28,26 @@ public class LoginPage extends BasePage {
 
     public void open(String baseUrl) {
         driver.get(baseUrl + "/web/index.php/auth/login");
-        isDisplayed(usernameInput);
+        wait.until(ExpectedConditions.visibilityOf(usernameInput));
     }
 
     public void login(String username, String password) {
-        type(usernameInput, username);
-        type(passwordInput, password);
-        click(loginButton);
+        wait.until(ExpectedConditions.visibilityOf(usernameInput)).sendKeys(username);
+        passwordInput.sendKeys(password);
+        wait.until(ExpectedConditions.elementToBeClickable(loginButton)).click();
     }
 
     public String getErrorMessage() {
-        return getText(errorAlert);
+        return wait.until(ExpectedConditions.visibilityOf(errorAlert)).getText().trim();
+    }
+
+    public void waitForLoginPage() {
+        wait.until(ExpectedConditions.urlContains("/auth/login"));
     }
 
     public boolean isLoginFormDisplayed() {
-        return isDisplayed(usernameInput) && isDisplayed(passwordInput) && isDisplayed(loginButton);
+        return wait.until(ExpectedConditions.visibilityOf(usernameInput)).isDisplayed()
+                && passwordInput.isDisplayed()
+                && loginButton.isDisplayed();
     }
 }
