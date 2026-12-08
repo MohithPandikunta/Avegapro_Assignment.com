@@ -15,6 +15,7 @@
         <testng.version>7.10.2</testng.version>
         <slf4j.version>2.0.16</slf4j.version>
         <extentreports.version>5.1.2</extentreports.version>
+        <suiteXmlFile>testng.xml</suiteXmlFile>
     </properties>
 
     <dependencies>
@@ -49,7 +50,7 @@
                 <version>3.5.2</version>
                 <configuration>
                     <suiteXmlFiles>
-                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                        <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
                     </suiteXmlFiles>
                     <systemPropertyVariables>
                         <headless>${headless}</headless>

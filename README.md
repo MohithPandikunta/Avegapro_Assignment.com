@@ -25,6 +25,8 @@
 ├── ui-tests/
 │   ├── pom.xml
 │   ├── testng.xml
+│   ├── grouping.xml
+│   ├── crossbrowsertesting.xml
 │   └── src/test/
 │       ├── java/
 │       │   ├── pageObject/
@@ -66,15 +68,12 @@
 ### 1. Run UI Automation (`ui-tests/`)
 ```bash
 cd ui-tests
-mvn test
+mvn test                                   # Default suite (testng.xml on Chrome)
+mvn test -DsuiteXmlFile=grouping.xml       # Group-filtered run (Smoke / Regression / Master)
+mvn test -DsuiteXmlFile=crossbrowsertesting.xml  # Cross-browser run (Chrome + Microsoft Edge)
 ```
-* Cross-browser execution via `ui-tests/testng.xml` runs the suite on both **Chrome** and **Microsoft Edge** (`BaseClass` also supports `firefox` and `safari` via `<parameter name="browser">` or `-Dbrowser=firefox`).
-* Runs with a visible browser window by default (`headless=false` in `ui-tests/src/test/resources/config.properties`).
-* To run headlessly or override browser from CLI:
-  ```bash
-  mvn test -Dheadless=true -Dbrowser=chrome
-  ```
-* Grouping in `ui-tests/testng.xml` supports `Smoke`, `Regression`, and `Master` (default: `Master`).
+* `BaseClass` supports `chrome`, `edge`, `firefox`, and `safari` via `<parameter name="browser">` or `-Dbrowser=...`.
+* Runs with a visible browser window by default (`headless=false` in `ui-tests/src/test/resources/config.properties`); pass `-Dheadless=true` for headless mode.
 
 ### 2. Run API Automation (`api-tests/`)
 ```bash
