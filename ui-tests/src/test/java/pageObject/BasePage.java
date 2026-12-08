@@ -1,4 +1,4 @@
-package pages;
+package pageObject;
 
 import java.time.Duration;
 import java.util.List;

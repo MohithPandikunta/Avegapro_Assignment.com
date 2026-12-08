@@ -1,22 +1,22 @@
-package tests;
+package testBase;
 
-import config.ConfigReader;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import utilities.ConfigReader;
 
 /**
- * Manages WebDriver lifecycle per test method.
+ * Base class managing WebDriver setup and teardown for UI tests.
  */
-public abstract class BaseTest {
+public abstract class BaseClass {
 
     protected WebDriver driver;
     protected String baseUrl;
     protected int waitSeconds;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp() {
         baseUrl = ConfigReader.get("baseUrl");
         waitSeconds = ConfigReader.getInt("explicitWaitSeconds");

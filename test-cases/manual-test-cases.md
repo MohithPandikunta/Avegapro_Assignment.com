@@ -4,7 +4,7 @@
 **Module:** Claim → Submit Claim & Add Expense  
 **Coverage Summary:** 7 test cases (2 Positive, 3 Negative, 2 Boundary Value)
 
-> **Automated Subset:** `TC-01`, `TC-03`, and `TC-05` are automated in [`ui-tests/src/test/java/tests/ClaimTests.java`](../ui-tests/src/test/java/tests/ClaimTests.java).
+> **Automated Subset:** `TC-01`, `TC-03`, and `TC-05` are automated under [`ui-tests/src/test/java/testCases/`](../ui-tests/src/test/java/testCases/) (`TC001_SubmitExpenseClaimTest.java`, `TC002_ClaimValidationTest.java`, `TC003_UnauthorizedClaimAccessTest.java`).
 
 | TC ID | Category | Test Description | Steps | Expected Result | Priority |
 | :--- | :--- | :--- | :--- | :--- | :--- |

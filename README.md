@@ -25,25 +25,30 @@
 ├── ui-tests/
 │   ├── pom.xml
 │   ├── testng.xml
-│   └── src/
-│       ├── main/java/
-│       │   ├── config/ConfigReader.java
-│       │   └── pages/
-│       │       ├── BasePage.java
-│       │       ├── LoginPage.java
-│       │       ├── ClaimPage.java
-│       │       └── ClaimConfigPage.java
-│       └── test/
-│           ├── java/tests/
-│           │   ├── BaseTest.java
-│           │   └── ClaimTests.java
-│           └── resources/config.properties
+│   └── src/test/
+│       ├── java/
+│       │   ├── pageObject/
+│       │   │   ├── BasePage.java
+│       │   │   ├── ClaimConfigPage.java
+│       │   │   ├── ClaimPage.java
+│       │   │   └── LoginPage.java
+│       │   ├── testBase/
+│       │   │   └── BaseClass.java
+│       │   ├── testCases/
+│       │   │   ├── TC001_SubmitExpenseClaimTest.java
+│       │   │   ├── TC002_ClaimValidationTest.java
+│       │   │   └── TC003_UnauthorizedClaimAccessTest.java
+│       │   └── utilities/
+│       │       ├── ConfigReader.java
+│       │       └── ExtentReportManager.java
+│       └── resources/config.properties
 └── api-tests/
     ├── pom.xml
     ├── testng.xml
     └── src/test/
         ├── java/
         │   ├── config/ApiConfig.java
+        │   ├── listeners/ExtentReportListener.java
         │   └── tests/ApiTests.java
         └── resources/
             ├── config.properties

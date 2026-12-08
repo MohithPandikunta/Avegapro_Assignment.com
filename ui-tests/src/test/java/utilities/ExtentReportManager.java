@@ -1,4 +1,4 @@
-package listeners;
+package utilities;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
@@ -14,12 +14,12 @@ import org.openqa.selenium.WebDriver;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
-import tests.BaseTest;
+import testBase.BaseClass;
 
 /**
  * Generates an ExtentReports dark-theme Spark HTML report under target/extent-reports/.
  */
-public class ExtentReportListener implements ITestListener {
+public class ExtentReportManager implements ITestListener {
 
     private static final ThreadLocal<ExtentTest> CURRENT_TEST = new ThreadLocal<>();
     private ExtentReports extent;
@@ -69,8 +69,8 @@ public class ExtentReportListener implements ITestListener {
         }
 
         Object instance = result.getInstance();
-        if (instance instanceof BaseTest baseTest) {
-            WebDriver driver = baseTest.getDriver();
+        if (instance instanceof BaseClass baseClass) {
+            WebDriver driver = baseClass.getDriver();
             if (driver instanceof TakesScreenshot screenshotDriver) {
                 String base64 = screenshotDriver.getScreenshotAs(OutputType.BASE64);
                 test.fail("Failure screenshot", MediaEntityBuilder.createScreenCaptureFromBase64String(base64).build());
