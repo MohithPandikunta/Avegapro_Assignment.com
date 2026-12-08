@@ -1,0 +1,41 @@
+package tests;
+
+import config.ConfigReader;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+
+/**
+ * Manages WebDriver lifecycle per test method.
+ */
+public abstract class BaseTest {
+
+    protected WebDriver driver;
+    protected String baseUrl;
+    protected int waitSeconds;
+
+    @BeforeMethod
+    public void setUp() {
+        baseUrl = ConfigReader.get("baseUrl");
+        waitSeconds = ConfigReader.getInt("explicitWaitSeconds");
+
+        ChromeOptions options = new ChromeOptions();
+        if (ConfigReader.getBoolean("headless")) {
+            options.addArguments("--headless=new");
+        }
+        options.addArguments("--window-size=1440,900");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+
+        driver = new ChromeDriver(options);
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}
