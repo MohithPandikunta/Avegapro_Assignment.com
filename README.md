@@ -31,20 +31,14 @@ I chose JSONPlaceholder for API testing because the OrangeHRM API requires sessi
 - Page Object Model (POM)
 - Extent Reports
 - Git and GitHub
+- Jenkins (CI/CD)
 - Eclipse IDE
 
 ## 3. Manual Testing
 
-I have written 13 manual test cases covering the Login and Claim modules.
+I have written 13 manual test cases covering the Login and Claim modules, including positive, negative, required field and boundary value validation scenarios.
 
-The test cases include:
-
-- Positive scenarios
-- Negative scenarios
-- Required field validation
-- Boundary value validation
-
-During testing, I also identified an issue where the loading spinner continues indefinitely when submitting an expense with an amount of zero.
+During testing, I identified an issue where the loading spinner continues indefinitely when submitting an expense with an amount of zero.
 
 - [Manual Test Cases](test-cases/manual-test-cases.md)
 - [Bug Report](test-cases/bugs.md)
@@ -65,7 +59,9 @@ I followed the Page Object Model to separate page elements, methods and test cas
 | TC-08 | Submit a valid expense claim |
 | TC-10 | Claim required field validation |
 
-The framework also supports cross-browser testing, TestNG groups and Extent Reports.
+The framework supports cross-browser testing, TestNG groups and Extent Reports.
+
+Jenkins is integrated with GitHub to execute Selenium UI tests in headed mode and monitor test execution results.
 
 ## 5. API Automation
 
@@ -92,7 +88,6 @@ The API tests validate status codes, response fields and JSON schema. The base U
   - testCases – API test scenarios
   - utilities – Configuration and reporting
 - **README.md** – Project documentation
-- **.gitignore** – Files excluded from Git
 
 ## 7. How to Run the Tests
 
@@ -112,21 +107,10 @@ cd Avegapro_Assignment.com
 
 ### Run UI Tests
 
-```bash
-cd ui-tests
-mvn test
-```
-
-### Run Group-Based Tests
+From the main project folder:
 
 ```bash
-mvn test -DsuiteXmlFile=grouping.xml
-```
-
-### Run Cross-Browser Tests
-
-```bash
-mvn test -DsuiteXmlFile=crossbrowsertesting.xml
+mvn -f ui-tests/pom.xml test
 ```
 
 ### Run API Tests
@@ -134,13 +118,12 @@ mvn test -DsuiteXmlFile=crossbrowsertesting.xml
 From the main project folder:
 
 ```bash
-cd api-tests
-mvn test
+mvn -f api-tests/pom.xml test
 ```
 
 ### Test Reports
 
-After execution, reports can be found in the following locations inside each automation project:
+Reports are generated inside each automation project:
 
 - TestNG Report: `target/surefire-reports/emailable-report.html`
 - Extent Report: `target/extent-reports/ExtentReport.html`
@@ -149,7 +132,7 @@ After execution, reports can be found in the following locations inside each aut
 
 - OrangeHRM is a shared public demo application, so test data may change when other users access it.
 - JSONPlaceholder is a mock API. POST requests return a successful response but do not permanently save the data.
-- I have automated selected positive and negative scenarios. The remaining scenarios are covered in the manual test cases.
+- Selected scenarios are automated, while the remaining scenarios are covered in the manual test cases.
 
 ## Author
 
