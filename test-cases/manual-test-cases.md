@@ -21,7 +21,8 @@
 
 ## Module 2: Claim — Expense Submission & Amount Validation (6 Test Cases)
 
-**Coverage Summary:** 2 Positive, 2 Negative, 2 Boundary Value (Finance Amount Rules)
+**Coverage Summary:** 2 Positive, 2 Negative, 2 Boundary Value (Finance Amount Rules)  
+**Automated Subset:** `TC-08` and `TC-10` are automated under [`ui-tests/src/test/java/testCases/`](../ui-tests/src/test/java/testCases/) (`TC004_SubmitClaimTest.java`, `TC005_ClaimValidationTest.java`).
 
 | TC ID | Category | Test Description | Steps | Expected Result | Priority |
 | :--- | :--- | :--- | :--- | :--- | :--- |

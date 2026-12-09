@@ -10,6 +10,8 @@
             <class name="testCases.TC001_ValidLoginTest"/>
             <class name="testCases.TC002_InvalidLoginTest"/>
             <class name="testCases.TC003_EmptyLoginFieldsTest"/>
+            <class name="testCases.TC004_SubmitClaimTest"/>
+            <class name="testCases.TC005_ClaimValidationTest"/>
         </classes>
     </test>
 </suite>

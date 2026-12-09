@@ -2,7 +2,7 @@
 
 ## Application Under Test
 * **UI Application:** [OrangeHRM Open Source Demo](https://opensource-demo.orangehrmlive.com) (`https://opensource-demo.orangehrmlive.com`)
-  * **Module Tested:** **Login & Authentication**
+  * **Modules Tested:** **Login & Authentication** and **Claim (Submit Claim & Expense Amount)**
   * **Why chosen:** Publicly hosted (zero local Docker setup for reviewers) and allows clean, deterministic UI tests without flakiness from shared demo data resets.
 * **API Application:** [JSONPlaceholder](https://jsonplaceholder.typicode.com) (`https://jsonplaceholder.typicode.com`)
   * **Why chosen:** OrangeHRM's REST API requires browser session authentication, so JSONPlaceholder provides a clean, keyless public REST API for reliable `GET`, `POST`, `404`, and JSON Schema validation tests.
@@ -31,6 +31,7 @@
 │       ├── java/
 │       │   ├── pageObject/
 │       │   │   ├── BasePage.java
+│       │   │   ├── ClaimPage.java
 │       │   │   ├── DashboardPage.java
 │       │   │   └── LoginPage.java
 │       │   ├── testBase/
@@ -38,7 +39,9 @@
 │       │   ├── testCases/
 │       │   │   ├── TC001_ValidLoginTest.java
 │       │   │   ├── TC002_InvalidLoginTest.java
-│       │   │   └── TC003_EmptyLoginFieldsTest.java
+│       │   │   ├── TC003_EmptyLoginFieldsTest.java
+│       │   │   ├── TC004_SubmitClaimTest.java
+│       │   │   └── TC005_ClaimValidationTest.java
 │       │   └── utilities/
 │       │       ├── ConfigReader.java
 │       │       └── ExtentReportManager.java
@@ -91,4 +94,4 @@ mvn test
 ## Assumptions & Limitations
 * **Shared Public Demo Environment:** `opensource-demo.orangehrmlive.com` is a shared public sandbox; UI automation targets the Login & Authentication module so tests remain fast and independent of mutable demo records.
 * **Mock API Persistence:** JSONPlaceholder simulates `POST /posts` (`201 Created`) without persisting new records on the server, so assertions validate the returned payload, generated `id`, and JSON schema rather than subsequent `GET` persistence.
-* **Manual vs. Automated Scope:** All 7 scenarios are documented in [`test-cases/manual-test-cases.md`](test-cases/manual-test-cases.md). In line with the assignment scope (2–3 automated UI tests), `TC-01` (positive valid login), `TC-03` (negative invalid credentials), and `TC-04` (negative blank required fields) are automated, while `TC-02`, `TC-05`, `TC-06`, and `TC-07` remain manual test cases.
+* **Manual vs. Automated Scope:** All 13 scenarios across Login (`TC-01`–`TC-07`) and Claim (`TC-08`–`TC-13`) are documented in [`test-cases/manual-test-cases.md`](test-cases/manual-test-cases.md). Automated UI tests cover `TC-01` (valid login), `TC-03` (invalid credentials), `TC-04` (blank required fields), `TC-08` (valid expense claim submission), and `TC-10` (missing Claim Event/Currency validation).
