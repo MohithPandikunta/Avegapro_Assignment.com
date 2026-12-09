@@ -9,6 +9,7 @@ import utilities.ConfigReader;
 /**
  * TC-03 (Negative): Verify invalid password displays an error message.
  */
+
 public class TC002_InvalidLoginTest extends BaseClass {
 
     @Test(groups = {"Regression", "Master"}, description = "TC-03: Verify invalid credentials show error message")

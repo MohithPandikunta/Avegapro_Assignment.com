@@ -8,9 +8,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-/**
- * Page Object for OrangeHRM Claim (Submit Claim and Add Expense).
- */
 public class ClaimPage extends BasePage {
 
     @FindBy(css = "div.oxd-select-text")

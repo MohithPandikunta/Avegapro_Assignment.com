@@ -15,9 +15,8 @@ import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import utilities.ConfigReader;
 
-/**
- * Base class managing cross-browser WebDriver setup and teardown for UI tests.
- */
+
+
 public abstract class BaseClass {
 
     protected WebDriver driver;

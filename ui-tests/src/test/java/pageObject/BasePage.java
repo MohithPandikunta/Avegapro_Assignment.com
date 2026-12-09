@@ -5,9 +5,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-/**
- * Base page initializing WebDriver, WebDriverWait, and PageFactory elements.
- */
 public class BasePage {
 
     protected WebDriver driver;

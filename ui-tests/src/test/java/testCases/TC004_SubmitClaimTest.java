@@ -13,7 +13,8 @@ import utilities.ConfigReader;
  */
 public class TC004_SubmitClaimTest extends BaseClass {
 
-    @Test(groups = {"Smoke", "Regression", "Master"}, description = "TC-08: Submit a valid expense claim with amount 125.50")
+    @Test(groups = { "Smoke", "Regression",
+            "Master" }, description = "TC-08: Submit a valid expense claim with amount 125.50")
     public void verifySubmitValidExpenseClaim() {
         LoginPage loginPage = new LoginPage(driver, waitSeconds);
         loginPage.open(baseUrl);

@@ -6,9 +6,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-/**
- * Page Object for OrangeHRM Login page.
- */
 public class LoginPage extends BasePage {
 
     @FindBy(name = "username")
