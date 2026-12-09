@@ -17,7 +17,7 @@
         <classes>
             <class name="testCases.TC001_ValidLoginTest"/>
             <class name="testCases.TC002_InvalidLoginTest"/>
-            <class name="testCases.TC003_UnauthorizedAccessTest"/>
+            <class name="testCases.TC003_EmptyLoginFieldsTest"/>
         </classes>
     </test>
 </suite>

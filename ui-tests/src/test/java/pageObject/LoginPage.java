@@ -1,5 +1,6 @@
 package pageObject;
 
+import java.util.List;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -22,6 +23,9 @@ public class LoginPage extends BasePage {
     @FindBy(css = "div.oxd-alert-content--error p")
     private WebElement errorAlert;
 
+    @FindBy(css = "span.oxd-input-field-error-message")
+    private List<WebElement> fieldErrorMessages;
+
     public LoginPage(WebDriver driver, int waitSeconds) {
         super(driver, waitSeconds);
     }
@@ -34,6 +38,10 @@ public class LoginPage extends BasePage {
     public void login(String username, String password) {
         wait.until(ExpectedConditions.visibilityOf(usernameInput)).sendKeys(username);
         passwordInput.sendKeys(password);
+        clickLogin();
+    }
+
+    public void clickLogin() {
         wait.until(ExpectedConditions.elementToBeClickable(loginButton)).click();
     }
 
@@ -41,13 +49,18 @@ public class LoginPage extends BasePage {
         return wait.until(ExpectedConditions.visibilityOf(errorAlert)).getText().trim();
     }
 
-    public void waitForLoginPage() {
-        wait.until(ExpectedConditions.urlContains("/auth/login"));
+    public int getFieldErrorCount() {
+        wait.until(ExpectedConditions.visibilityOfAllElements(fieldErrorMessages));
+        return fieldErrorMessages.size();
     }
 
-    public boolean isLoginFormDisplayed() {
-        return wait.until(ExpectedConditions.visibilityOf(usernameInput)).isDisplayed()
-                && passwordInput.isDisplayed()
-                && loginButton.isDisplayed();
+    public boolean areFieldErrorsNonBlank() {
+        wait.until(ExpectedConditions.visibilityOfAllElements(fieldErrorMessages));
+        for (WebElement msg : fieldErrorMessages) {
+            if (msg.getText().trim().isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 }

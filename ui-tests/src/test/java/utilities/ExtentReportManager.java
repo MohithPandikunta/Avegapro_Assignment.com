@@ -77,8 +77,12 @@ public class ExtentReportManager implements ITestListener {
         if (instance instanceof BaseClass baseClass) {
             WebDriver driver = baseClass.getDriver();
             if (driver instanceof TakesScreenshot screenshotDriver) {
-                String base64 = screenshotDriver.getScreenshotAs(OutputType.BASE64);
-                test.fail("Failure screenshot", MediaEntityBuilder.createScreenCaptureFromBase64String(base64).build());
+                try {
+                    String base64 = screenshotDriver.getScreenshotAs(OutputType.BASE64);
+                    test.fail("Failure screenshot", MediaEntityBuilder.createScreenCaptureFromBase64String(base64).build());
+                } catch (Exception ignored) {
+                    // Browser window may already be closed
+                }
             }
         }
     }
