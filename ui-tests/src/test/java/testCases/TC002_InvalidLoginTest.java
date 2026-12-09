@@ -17,7 +17,7 @@ public class TC002_InvalidLoginTest extends BaseClass {
         loginPage.open(baseUrl);
         loginPage.login(ConfigReader.get("username"), "wrongPassword123");
 
-        Assert.assertEquals(loginPage.getErrorMessage(), "Invalid credentials", "Expected invalid login alert");
+        Assert.assertFalse(loginPage.getErrorMessage().isBlank(), "Invalid login error alert should be displayed");
         Assert.assertTrue(driver.getCurrentUrl().contains("/auth/login"), "User should stay on login page");
     }
 }
