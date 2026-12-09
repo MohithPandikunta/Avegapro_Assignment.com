@@ -7,13 +7,11 @@ pom.xml.next
 release.properties
 dependency-reduced-pom.xml
 
-# IDE
-.idea/
-*.iml
-.vscode/
+# Eclipse
 .settings/
 .classpath
 .project
+.metadata/
 
 # OS
 .DS_Store
