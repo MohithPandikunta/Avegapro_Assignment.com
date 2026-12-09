@@ -51,9 +51,15 @@
     ├── testng.xml
     └── src/test/
         ├── java/
-        │   ├── config/ApiConfig.java
-        │   ├── listeners/ExtentReportListener.java
-        │   └── tests/ApiTests.java
+        │   ├── testBase/
+        │   │   └── BaseApiClass.java
+        │   ├── testCases/
+        │   │   ├── TC001_GetPostTest.java
+        │   │   ├── TC002_CreatePostTest.java
+        │   │   └── TC003_NotFoundPostTest.java
+        │   └── utilities/
+        │       ├── ConfigReader.java
+        │       └── ExtentReportManager.java
         └── resources/
             ├── config.properties
             └── schemas/post-schema.json

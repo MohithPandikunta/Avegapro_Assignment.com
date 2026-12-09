@@ -1,4 +1,4 @@
-package listeners;
+package utilities;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
@@ -14,7 +14,7 @@ import org.testng.ITestResult;
 /**
  * Generates an ExtentReports dark-theme Spark HTML report under target/extent-reports/.
  */
-public class ExtentReportListener implements ITestListener {
+public class ExtentReportManager implements ITestListener {
 
     private static final ThreadLocal<ExtentTest> CURRENT_TEST = new ThreadLocal<>();
     private ExtentReports extent;

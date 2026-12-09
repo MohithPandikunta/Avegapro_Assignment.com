@@ -1,18 +1,18 @@
-package config;
+package utilities;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
 /**
- * Loads API test configuration from config.properties.
+ * Loads API settings from config.properties.
  */
-public final class ApiConfig {
+public final class ConfigReader {
 
     private static final Properties PROPERTIES = new Properties();
 
     static {
-        try (InputStream input = ApiConfig.class.getClassLoader().getResourceAsStream("config.properties")) {
+        try (InputStream input = ConfigReader.class.getClassLoader().getResourceAsStream("config.properties")) {
             if (input == null) {
                 throw new IllegalStateException("config.properties not found on test classpath");
             }
@@ -22,12 +22,12 @@ public final class ApiConfig {
         }
     }
 
-    private ApiConfig() {
+    private ConfigReader() {
     }
 
     public static String getBaseUrl() {
         String override = System.getProperty("baseUrl");
-        if (override != null && !override.isBlank()) {
+        if (override != null && !override.isBlank() && !override.startsWith("${")) {
             return override.trim();
         }
         return PROPERTIES.getProperty("baseUrl").trim();
