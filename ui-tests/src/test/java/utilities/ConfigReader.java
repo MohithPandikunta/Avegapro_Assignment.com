@@ -30,6 +30,10 @@ public final class ConfigReader {
         if (systemOverride != null && !systemOverride.isBlank() && !systemOverride.startsWith("${")) {
             return systemOverride.trim();
         }
+        String envOverride = System.getenv("APP_" + key.toUpperCase());
+        if (envOverride != null && !envOverride.isBlank()) {
+            return envOverride.trim();
+        }
         String value = PROPERTIES.getProperty(key);
         if (value == null) {
             throw new IllegalArgumentException("Missing config property: " + key);
