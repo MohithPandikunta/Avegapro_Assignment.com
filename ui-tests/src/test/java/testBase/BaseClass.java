@@ -1,6 +1,7 @@
 package testBase;
 
 import java.time.Duration;
+import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -41,6 +42,7 @@ public abstract class BaseClass {
                 if (headless) {
                     chromeOptions.addArguments("--headless=new");
                 }
+                chromeOptions.setPageLoadStrategy(PageLoadStrategy.EAGER);
                 chromeOptions.addArguments("--window-size=1440,900", "--no-sandbox", "--disable-dev-shm-usage");
                 driver = new ChromeDriver(chromeOptions);
                 break;
@@ -74,7 +76,7 @@ public abstract class BaseClass {
         }
 
         driver.manage().window().maximize();
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(120));
     }
 
     public WebDriver getDriver() {

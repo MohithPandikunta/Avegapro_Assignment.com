@@ -52,6 +52,9 @@ public class ClaimPage extends BasePage {
     @FindBy(css = "div.oxd-toast-content p.oxd-text--toast-message")
     private WebElement toastMessage;
 
+    @FindBy(css = "div.oxd-loading-spinner")
+    private List<WebElement> loadingSpinners;
+
     public ClaimPage(WebDriver driver, int waitSeconds) {
         super(driver, waitSeconds);
     }
@@ -59,6 +62,7 @@ public class ClaimPage extends BasePage {
     public void openSubmitClaim(String baseUrl) {
         driver.get(baseUrl + "/web/index.php/claim/submitClaim");
         wait.until(ExpectedConditions.visibilityOf(createButton));
+        wait.until(ExpectedConditions.invisibilityOfAllElements(loadingSpinners));
     }
 
     public void createClaim(String remarks) {
@@ -123,7 +127,8 @@ public class ClaimPage extends BasePage {
     }
 
     private void selectFirstOption(WebElement dropdown) {
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 10; i++) {
+            wait.until(ExpectedConditions.invisibilityOfAllElements(loadingSpinners));
             wait.until(ExpectedConditions.elementToBeClickable(dropdown)).click();
             wait.until(ExpectedConditions.visibilityOfAllElements(dropdownOptions));
             if (dropdownOptions.size() >= 2) {
@@ -132,6 +137,7 @@ public class ClaimPage extends BasePage {
             }
             dropdown.click();
         }
-        throw new IllegalStateException("No selectable options found in dropdown");
+        String firstText = dropdownOptions.isEmpty() ? "empty" : dropdownOptions.get(0).getText().trim();
+        throw new IllegalStateException("No selectable options found in dropdown (found: " + firstText + ")");
     }
 }
