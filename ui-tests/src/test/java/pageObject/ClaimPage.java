@@ -1,12 +1,15 @@
 package pageObject;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class ClaimPage extends BasePage {
 
@@ -55,6 +58,24 @@ public class ClaimPage extends BasePage {
     @FindBy(css = "div.oxd-loading-spinner")
     private List<WebElement> loadingSpinners;
 
+    @FindBy(css = "li.oxd-topbar-body-nav-tab.--parent")
+    private WebElement configurationTab;
+
+    @FindBy(css = "ul.oxd-dropdown-menu a")
+    private List<WebElement> topBarMenuLinks;
+
+    @FindBy(css = "div.orangehrm-header-container button")
+    private WebElement configAddButton;
+
+    @FindBy(css = "form.oxd-form input.oxd-input")
+    private WebElement configNameInput;
+
+    @FindBy(css = "form.oxd-form input[type='checkbox']")
+    private List<WebElement> configActiveCheckboxes;
+
+    @FindBy(css = "form.oxd-form span.oxd-switch-input")
+    private WebElement configActiveSwitch;
+
     public ClaimPage(WebDriver driver, int waitSeconds) {
         super(driver, waitSeconds);
     }
@@ -67,7 +88,15 @@ public class ClaimPage extends BasePage {
 
     public void createClaim(String remarks) {
         wait.until(ExpectedConditions.visibilityOfAllElements(claimDropdowns));
-        selectFirstOption(claimDropdowns.get(0));
+        if (!trySelectFirstOption(claimDropdowns.get(0))) {
+            String claimFormUrl = driver.getCurrentUrl();
+            createActiveConfigRecord(0, "QA Travel Event " + (System.currentTimeMillis() % 10000));
+            driver.get(claimFormUrl);
+            wait.until(ExpectedConditions.visibilityOf(createButton));
+            wait.until(ExpectedConditions.invisibilityOfAllElements(loadingSpinners));
+            wait.until(ExpectedConditions.visibilityOfAllElements(claimDropdowns));
+            selectFirstOption(claimDropdowns.get(0));
+        }
         selectFirstOption(claimDropdowns.get(1));
         wait.until(ExpectedConditions.visibilityOf(remarksInput)).sendKeys(remarks);
         wait.until(ExpectedConditions.elementToBeClickable(createButton)).click();
@@ -97,7 +126,15 @@ public class ClaimPage extends BasePage {
         wait.until(ExpectedConditions.elementToBeClickable(addExpenseButton)).click();
         wait.until(ExpectedConditions.visibilityOf(expenseModal));
 
-        selectFirstOption(expenseTypeDropdown);
+        if (!trySelectFirstOption(expenseTypeDropdown)) {
+            String claimDetailUrl = driver.getCurrentUrl();
+            driver.navigate().refresh();
+            createActiveConfigRecord(1, "QA Travel Expense " + (System.currentTimeMillis() % 10000));
+            driver.get(claimDetailUrl);
+            wait.until(ExpectedConditions.elementToBeClickable(addExpenseButton)).click();
+            wait.until(ExpectedConditions.visibilityOf(expenseModal));
+            selectFirstOption(expenseTypeDropdown);
+        }
 
         wait.until(ExpectedConditions.visibilityOf(expenseDateInput));
         String placeholder = expenseDateInput.getDomAttribute("placeholder");
@@ -127,17 +164,50 @@ public class ClaimPage extends BasePage {
     }
 
     private void selectFirstOption(WebElement dropdown) {
-        for (int i = 0; i < 10; i++) {
-            wait.until(ExpectedConditions.invisibilityOfAllElements(loadingSpinners));
-            wait.until(ExpectedConditions.elementToBeClickable(dropdown)).click();
-            wait.until(ExpectedConditions.visibilityOfAllElements(dropdownOptions));
-            if (dropdownOptions.size() >= 2) {
-                dropdownOptions.get(1).click();
-                return;
-            }
-            dropdown.click();
+        String[] lastFound = { "empty" };
+        if (!trySelectFirstOption(dropdown, lastFound)) {
+            throw new IllegalStateException("No selectable options found in dropdown (found: " + lastFound[0] + ")");
         }
-        String firstText = dropdownOptions.isEmpty() ? "empty" : dropdownOptions.get(0).getText().trim();
-        throw new IllegalStateException("No selectable options found in dropdown (found: " + firstText + ")");
+    }
+
+    private boolean trySelectFirstOption(WebElement dropdown) {
+        return trySelectFirstOption(dropdown, new String[] { "empty" });
+    }
+
+    private boolean trySelectFirstOption(WebElement dropdown, String[] lastFound) {
+        WebDriverWait dropdownWait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        dropdownWait.pollingEvery(Duration.ofSeconds(1));
+        try {
+            return dropdownWait.until(d -> {
+                wait.until(ExpectedConditions.invisibilityOfAllElements(loadingSpinners));
+                wait.until(ExpectedConditions.elementToBeClickable(dropdown)).click();
+                wait.until(ExpectedConditions.visibilityOfAllElements(dropdownOptions));
+                if (dropdownOptions.size() >= 2) {
+                    dropdownOptions.get(1).click();
+                    return true;
+                }
+                lastFound[0] = dropdownOptions.isEmpty() ? "empty" : dropdownOptions.get(0).getText().trim();
+                dropdown.click();
+                return false;
+            });
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
+
+    private void createActiveConfigRecord(int menuIndex, String name) {
+        wait.until(ExpectedConditions.elementToBeClickable(configurationTab)).click();
+        wait.until(ExpectedConditions.visibilityOfAllElements(topBarMenuLinks));
+        topBarMenuLinks.get(menuIndex).click();
+        wait.until(ExpectedConditions.visibilityOf(configAddButton));
+        wait.until(ExpectedConditions.invisibilityOfAllElements(loadingSpinners));
+
+        wait.until(ExpectedConditions.elementToBeClickable(configAddButton)).click();
+        wait.until(ExpectedConditions.visibilityOf(configNameInput)).sendKeys(name);
+        if (!configActiveCheckboxes.isEmpty() && !configActiveCheckboxes.get(0).isSelected()) {
+            wait.until(ExpectedConditions.elementToBeClickable(configActiveSwitch)).click();
+        }
+        wait.until(ExpectedConditions.elementToBeClickable(createButton)).click();
+        wait.until(ExpectedConditions.visibilityOf(toastMessage));
     }
 }
